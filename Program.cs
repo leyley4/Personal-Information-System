@@ -13,7 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.Configure<AdminCredentialsOptions>(
+builder.Services.Configure<AdminCredentialsOptions>(//býlgýlerle kendýn uret
     builder.Configuration.GetSection(AdminCredentialsOptions.SectionName));
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -79,10 +79,10 @@ using (var scope = app.Services.CreateScope())
     repositoryContext.Database.EnsureCreated();
 
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-    var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
+    var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();//ýhtýyacýn olan enselerý servýstern al
     var adminOptions = services.GetRequiredService<IOptions<AdminCredentialsOptions>>().Value;
 
-    var roles = new[] { "admin", "user" };
+    var roles = new[] { "admin", "user" };//rollerý tanýmla
     foreach (var role in roles)
     {
         if (!await roleManager.RoleExistsAsync(role))

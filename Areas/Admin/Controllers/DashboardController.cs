@@ -5,7 +5,7 @@ using PIS.Services.Contracts;
 
 namespace PIS.Areas.Admin.Controllers
 {
-    [Area("Admin")]
+    [Area("Admin")]//data annotation 
     [Authorize(Roles = "admin")]
     public class DashboardController : Controller
     {

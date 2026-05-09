@@ -5,7 +5,7 @@ using PIS.Services.Contracts;
 namespace PIS.Services
 {
     public class AuthService : IAuthService
-    {
+    {//3 tane ınjectıon alıyor
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
@@ -26,9 +26,9 @@ namespace PIS.Services
             return result.Succeeded;
         }
 
-        public Task SignOutAsync()
+        public async Task SignOutAsync()//gerıye voıd doner aslında degıstırdım
         {
-            return _signInManager.SignOutAsync();
+            await  _signInManager.SignOutAsync();
         }
 
         public async Task<(bool Succeeded, string[] Errors)> CreateUserAsync(string userName, string password, string role)
@@ -44,7 +44,7 @@ namespace PIS.Services
                 Email = userName
             };
 
-            var result = await _userManager.CreateAsync(user, password);
+            var result = await _userManager.CreateAsync(user, password);//
             if (!result.Succeeded)
             {
                 return (false, result.Errors.Select(e => e.Description).ToArray());
